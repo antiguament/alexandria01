@@ -1,0 +1,168 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @default("")
+  access_token      String? @default("")
+  expires_at        Int?
+  token_type        String? @default("")
+  scope             String? @default("")
+  id_token          String? @default("")
+  session_state     String? @default("")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id            String         @id @default(cuid())
+  name          String?
+  email         String?        @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?
+  role          String         @default("user")
+  accounts      Account[]
+  sessions      Session[]
+  progress      UserProgress[]
+  stats         UserStats?
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Categoria {
+  id          Int              @id @default(autoincrement())
+  nombre      String           @unique
+  descripcion String?
+  icono       String           @default("folder")
+  color       String           @default("#22d3ee")
+  parentId    Int?
+  parent      Categoria?       @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children    Categoria[]      @relation("CategoryHierarchy")
+  rutas       RutaCategoria[]
+}
+
+model Ruta {
+  id          Int              @id @default(autoincrement())
+  titulo      String
+  slug        String           @unique
+  descripcion String
+  icono       String           @default("book-open")
+  color       String           @default("#6366f1")
+  activo      Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  modulos     Modulo[]
+  categorias  RutaCategoria[]
+}
+
+model RutaCategoria {
+  rutaId      Int
+  categoriaId Int
+  ruta        Ruta      @relation(fields: [rutaId], references: [id], onDelete: Cascade)
+  categoria   Categoria @relation(fields: [categoriaId], references: [id], onDelete: Cascade)
+
+  @@id([rutaId, categoriaId])
+}
+
+model Modulo {
+  id          Int      @id @default(autoincrement())
+  rutaId      Int
+  titulo      String
+  descripcion String?
+  orden       Int
+  nivel       String   @default("principiante")
+  createdAt   DateTime @default(now())
+  ruta        Ruta     @relation(fields: [rutaId], references: [id], onDelete: Cascade)
+  videos      Video[]
+}
+
+model Video {
+  id                  Int             @id @default(autoincrement())
+  moduloId            Int
+  youtubeId           String          @unique
+  tituloPersonalizado String
+  resumen             String?
+  notasTecnicas       String?
+  canalNombre         String          @default("")
+  canalUrl            String          @default("")
+  duracion            Int             @default(0)
+  thumbnailUrl        String          @default("")
+  orden               Int             @default(0)
+  scoreAlexandria     Float?
+  activo              Boolean         @default(true)
+  createdAt           DateTime        @default(now())
+  modulo              Modulo          @relation(fields: [moduloId], references: [id], onDelete: Cascade)
+  chatHistory         ChatHistory[]
+  concepts            VideoConcept[]
+  userProgress        UserProgress[]
+}
+
+model ChatHistory {
+  id              String   @id @default(cuid())
+  sessionId       String
+  userId          String?
+  role            String
+  content         String
+  videoId         Int?
+  createdAt       DateTime @default(now())
+  video           Video?   @relation(fields: [videoId], references: [id], onDelete: SetNull)
+
+  @@index([sessionId])
+  @@index([userId])
+}
+
+model UserProgress {
+  id          Int      @id @default(autoincrement())
+  userId      String
+  videoId     Int
+  status      String   @default("viendo")
+  ratingGiven Int?
+  completedAt DateTime?
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video       Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, videoId])
+}
+
+model VideoConcept {
+  id          Int    @id @default(autoincrement())
+  videoId     Int
+  conceptName String
+  pointsValue Int    @default(50)
+  video       Video  @relation(fields: [videoId], references: [id], onDelete: Cascade)
+}
+
+model UserStats {
+  id              Int    @id @default(autoincrement())
+  userId          String @unique
+  totalPoints     Int    @default(0)
+  level           Int    @default(1)
+  videosCompleted Int    @default(0)
+  user            User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

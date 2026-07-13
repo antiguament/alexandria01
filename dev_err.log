@@ -1,0 +1,1430 @@
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+      <RedirectBoundary>
+        <RedirectErrorBoundary router={{...}}>
+          <InnerLayoutRouter url="/chat" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+            <SegmentViewNode type="page" pagePath="chat/page.tsx">
+              <SegmentTrieNode>
+              <ClientPageRoot Component={function ChatPage} serverProvidedParams={{...}}>
+                <ChatPage params={Promise} searchParams={Promise}>
+                  <div className="flex h-[ca...">
+                    <ChatWindow messages={[...]} onSend={function ChatPage.useCallback[handleSend]} loading={false} ...>
+                      <div className="mx-auto fl...">
+                        <div className="flex-1 ove...">
+                          <div className="space-y-1 ...">
+                            <div
+-                             className="animate-fade-in-up space-y-2 px-4 pb-4 pt-8 text-center"
+                            >
+                              <div
++                               className="animate-fade-in-up flex items-start gap-2.5 px-4 py-2"
+-                               className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-[#FFD600]/1..."
+                              >
++                               <div
++                                 className="max-w-[85%] rounded-2xl px-4 py-2.5 sm:max-w-[75%] ml-auto bg-[#FFD600] t..."
++                               >
+-                               <svg
+-                                 xmlns="http://www.w3.org/2000/svg"
+-                                 width="28"
+-                                 height="28"
+-                                 viewBox="0 0 24 24"
+-                                 fill="none"
+-                                 stroke="currentColor"
+-                                 stroke-width="2"
+-                                 stroke-linecap="round"
+-                                 stroke-linejoin="round"
+-                                 className="lucide lucide-crown text-[#FFD600]"
+-                                 aria-hidden="true"
+-                               >
+                                ...
+                            ...
+                            ...
+                        ...
+            ...
+          ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at div (<anonymous>)
+    at eval (webpack-internal:///(app-pages-browser)/./src/components/chat/ChatWindow.tsx:291:116)
+    at Array.map (<anonymous>)
+    at ChatWindow (webpack-internal:///(app-pages-browser)/./src/components/chat/ChatWindow.tsx:272:34)
+    at ChatPage (webpack-internal:///(app-pages-browser)/./src/app/chat/page.tsx:139:94)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+      <RedirectBoundary>
+        <RedirectErrorBoundary router={{...}}>
+          <InnerLayoutRouter url="/chat" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+            <SegmentViewNode type="page" pagePath="chat/page.tsx">
+              <SegmentTrieNode>
+              <ClientPageRoot Component={function ChatPage} serverProvidedParams={{...}}>
+                <ChatPage params={Promise} searchParams={Promise}>
+                  <div className="flex h-[ca...">
+                    <ChatWindow messages={[...]} onSend={function ChatPage.useCallback[handleSend]} loading={false} ...>
+                      <div className="mx-auto fl...">
+                        <div className="flex-1 ove...">
+                          <div className="space-y-1 ...">
+                            <div
+-                             className="animate-fade-in-up space-y-2 px-4 pb-4 pt-8 text-center"
+                            >
+                              <div
++                               className="animate-fade-in-up flex items-start gap-2.5 px-4 py-2"
+-                               className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-[#FFD600]/1..."
+                              >
++                               <div
++                                 className="max-w-[85%] rounded-2xl px-4 py-2.5 sm:max-w-[75%] ml-auto bg-[#FFD600] t..."
++                               >
+-                               <svg
+-                                 xmlns="http://www.w3.org/2000/svg"
+-                                 width="28"
+-                                 height="28"
+-                                 viewBox="0 0 24 24"
+-                                 fill="none"
+-                                 stroke="currentColor"
+-                                 stroke-width="2"
+-                                 stroke-linecap="round"
+-                                 stroke-linejoin="round"
+-                                 className="lucide lucide-crown text-[#FFD600]"
+-                                 aria-hidden="true"
+-                               >
+                                ...
+                            ...
+                            ...
+                        ...
+            ...
+          ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at div (<anonymous>)
+    at eval (webpack-internal:///(app-pages-browser)/./src/components/chat/ChatWindow.tsx:291:116)
+    at Array.map (<anonymous>)
+    at ChatWindow (webpack-internal:///(app-pages-browser)/./src/components/chat/ChatWindow.tsx:272:34)
+    at ChatPage (webpack-internal:///(app-pages-browser)/./src/app/chat/page.tsx:139:94)
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+      <RedirectBoundary>
+        <RedirectErrorBoundary router={{...}}>
+          <InnerLayoutRouter url="/chat" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+            <SegmentViewNode type="page" pagePath="chat/page.tsx">
+              <SegmentTrieNode>
+              <ClientPageRoot Component={function ChatPage} serverProvidedParams={{...}}>
+                <ChatPage params={Promise} searchParams={Promise}>
+                  <div className="flex h-[ca...">
+                    <ChatWindow messages={[...]} onSend={function ChatPage.useCallback[handleSend]} loading={false} ...>
+                      <div className="mx-auto fl...">
+                        <div className="flex-1 ove...">
+                          <div className="space-y-1 ...">
+                            <div
+-                             className="animate-fade-in-up space-y-2 px-4 pb-4 pt-8 text-center"
+                            >
+                              <div
++                               className="animate-fade-in-up flex items-start gap-2.5 px-4 py-2"
+-                               className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-[#FFD600]/1..."
+                              >
++                               <div
++                                 className="max-w-[85%] rounded-2xl px-4 py-2.5 sm:max-w-[75%] ml-auto bg-[#FFD600] t..."
++                               >
+-                               <svg
+-                                 xmlns="http://www.w3.org/2000/svg"
+-                                 width="28"
+-                                 height="28"
+-                                 viewBox="0 0 24 24"
+-                                 fill="none"
+-                                 stroke="currentColor"
+-                                 stroke-width="2"
+-                                 stroke-linecap="round"
+-                                 stroke-linejoin="round"
+-                                 className="lucide lucide-crown text-[#FFD600]"
+-                                 aria-hidden="true"
+-                               >
+                                ...
+                            ...
+                            ...
+                        ...
+            ...
+          ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at div (<anonymous>)
+    at eval (webpack-internal:///(app-pages-browser)/./src/components/chat/ChatWindow.tsx:291:116)
+    at Array.map (<anonymous>)
+    at ChatWindow (webpack-internal:///(app-pages-browser)/./src/components/chat/ChatWindow.tsx:272:34)
+    at ChatPage (webpack-internal:///(app-pages-browser)/./src/app/chat/page.tsx:139:94)
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ ReferenceError: inputRef is not defined
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:210:20)
+  208 |           <div className="flex items-center gap-1">
+  209 |             <input
+> 210 |               ref={inputRef}
+      |                    ^
+  211 |               value={keywordInput}
+  212 |               onChange={(e) => setKeywordInput(e.target.value)}
+  213 |               onKeyDown={(e) => { if (e.key === "Enter") addKeyword(); }} {
+  digest: '673155767'
+}
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <LoadingBoundary name="dashboard/" loading={null}>
+      <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <InnerLayoutRouter url="/admin/das..." tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} ...>
+              <SegmentViewNode type="page" pagePath="admin/dash...">
+                <SegmentTrieNode>
+                <ClientPageRoot Component={function AdminDashboardPage} serverProvidedParams={{...}}>
+                  <AdminDashboardPage params={Promise} searchParams={Promise}>
+                    <div className="space-y-4">
+                      <div>
+                      <DynamicMissionGenerator ...>
+                        <div className="rounded-xl...">
+                          <div>
+                          <div>
+                          <div className="mt-3 space...">
+                            <label>
+                            <div className="grid grid-...">
+                              <div
++                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+-                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+                              >
+                                <button
+                                  onClick={function onClick}
++                                 className="flex-1 truncate text-center font-medium transition-all text-zinc-300 hove..."
+-                                 className="flex w-full items-center justify-center gap-0.5 text-zinc-600 hover:text-..."
++                                 title="colombia (clic para activar)"
+-                                 title={null}
+                                >
++                                 colombia
+-                                 vacío
+                                ...
+                              ...
+                          ...
+                      ...
+              ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at button (<anonymous>)
+    at eval (src\components\admin\DynamicMissionGenerator.tsx:258:25)
+    at Array.map (<anonymous>)
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:227:21)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  256 |                     {kw ? (
+  257 |                       <>
+> 258 |                         <button
+      |                         ^
+  259 |                           onClick={() => toggleFixed(i)}
+  260 |                           className={`flex-1 truncate text-center font-medium transition-...
+  261 |                             isSelected
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <LoadingBoundary name="dashboard/" loading={null}>
+      <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <InnerLayoutRouter url="/admin/das..." tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} ...>
+              <SegmentViewNode type="page" pagePath="admin/dash...">
+                <SegmentTrieNode>
+                <ClientPageRoot Component={function AdminDashboardPage} serverProvidedParams={{...}}>
+                  <AdminDashboardPage params={Promise} searchParams={Promise}>
+                    <div className="space-y-4">
+                      <div>
+                      <DynamicMissionGenerator ...>
+                        <div className="rounded-xl...">
+                          <div>
+                          <div>
+                          <div className="mt-3 space...">
+                            <label>
+                            <div className="grid grid-...">
+                              <div
++                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+-                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+                              >
+                                <button
+                                  onClick={function onClick}
++                                 className="flex-1 truncate text-center font-medium transition-all text-zinc-300 hove..."
+-                                 className="flex w-full items-center justify-center gap-0.5 text-zinc-600 hover:text-..."
++                                 title="colombia (clic para activar)"
+-                                 title={null}
+                                >
++                                 colombia
+-                                 vacío
+                                ...
+                              ...
+                          ...
+                      ...
+              ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at button (<anonymous>)
+    at eval (src\components\admin\DynamicMissionGenerator.tsx:258:25)
+    at Array.map (<anonymous>)
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:227:21)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  256 |                     {kw ? (
+  257 |                       <>
+> 258 |                         <button
+      |                         ^
+  259 |                           onClick={() => toggleFixed(i)}
+  260 |                           className={`flex-1 truncate text-center font-medium transition-...
+  261 |                             isSelected
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <LoadingBoundary name="dashboard/" loading={null}>
+      <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <InnerLayoutRouter url="/admin/das..." tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} ...>
+              <SegmentViewNode type="page" pagePath="admin/dash...">
+                <SegmentTrieNode>
+                <ClientPageRoot Component={function AdminDashboardPage} serverProvidedParams={{...}}>
+                  <AdminDashboardPage params={Promise} searchParams={Promise}>
+                    <div className="space-y-4">
+                      <div>
+                      <DynamicMissionGenerator ...>
+                        <div className="rounded-xl...">
+                          <div>
+                          <div>
+                          <div className="mt-3 space...">
+                            <label>
+                            <div className="grid grid-...">
+                              <div
++                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+-                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+                              >
+                                <button
+                                  onClick={function onClick}
++                                 className="flex-1 truncate text-center font-medium transition-all text-zinc-300 hove..."
+-                                 className="flex w-full items-center justify-center gap-0.5 text-zinc-600 hover:text-..."
++                                 title="colombia (clic para activar)"
+-                                 title={null}
+                                >
++                                 colombia
+-                                 vacío
+                                ...
+                              ...
+                          ...
+                      ...
+              ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at button (<anonymous>)
+    at eval (src\components\admin\DynamicMissionGenerator.tsx:258:25)
+    at Array.map (<anonymous>)
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:227:21)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  256 |                     {kw ? (
+  257 |                       <>
+> 258 |                         <button
+      |                         ^
+  259 |                           onClick={() => toggleFixed(i)}
+  260 |                           className={`flex-1 truncate text-center font-medium transition-...
+  261 |                             isSelected
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <LoadingBoundary name="dashboard/" loading={null}>
+      <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <InnerLayoutRouter url="/admin/das..." tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} ...>
+              <SegmentViewNode type="page" pagePath="admin/dash...">
+                <SegmentTrieNode>
+                <ClientPageRoot Component={function AdminDashboardPage} serverProvidedParams={{...}}>
+                  <AdminDashboardPage params={Promise} searchParams={Promise}>
+                    <div className="space-y-4">
+                      <div>
+                      <DynamicMissionGenerator ...>
+                        <div className="rounded-xl...">
+                          <div>
+                          <div>
+                          <div className="mt-3 space...">
+                            <label>
+                            <div className="grid grid-...">
+                              <div
++                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+-                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+                              >
+                                <button
+                                  onClick={function onClick}
++                                 className="flex-1 truncate text-center font-medium transition-all text-zinc-300 hove..."
+-                                 className="flex w-full items-center justify-center gap-0.5 text-zinc-600 hover:text-..."
++                                 title="colombia (clic para activar)"
+-                                 title={null}
+                                >
++                                 colombia
+-                                 vacío
+                                ...
+                              ...
+                          ...
+                      ...
+              ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at button (<anonymous>)
+    at eval (src\components\admin\DynamicMissionGenerator.tsx:258:25)
+    at Array.map (<anonymous>)
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:227:21)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  256 |                     {kw ? (
+  257 |                       <>
+> 258 |                         <button
+      |                         ^
+  259 |                           onClick={() => toggleFixed(i)}
+  260 |                           className={`flex-1 truncate text-center font-medium transition-...
+  261 |                             isSelected
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <LoadingBoundary name="dashboard/" loading={null}>
+      <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <InnerLayoutRouter url="/admin/das..." tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} ...>
+              <SegmentViewNode type="page" pagePath="admin/dash...">
+                <SegmentTrieNode>
+                <ClientPageRoot Component={function AdminDashboardPage} serverProvidedParams={{...}}>
+                  <AdminDashboardPage params={Promise} searchParams={Promise}>
+                    <div className="space-y-4">
+                      <div>
+                      <DynamicMissionGenerator ...>
+                        <div className="rounded-xl...">
+                          <div>
+                          <div>
+                          <div className="mt-3 space...">
+                            <label>
+                            <div className="grid grid-...">
+                              <div
++                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+-                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+                              >
+                                <button
+                                  onClick={function onClick}
++                                 className="flex-1 truncate text-center font-medium transition-all text-zinc-300 hove..."
+-                                 className="flex w-full items-center justify-center gap-0.5 text-zinc-600 hover:text-..."
++                                 title="colombia (clic para activar)"
+-                                 title={null}
+                                >
++                                 colombia
+-                                 vacío
+                                ...
+                              ...
+                          ...
+                      ...
+              ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at button (<anonymous>)
+    at eval (src\components\admin\DynamicMissionGenerator.tsx:258:25)
+    at Array.map (<anonymous>)
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:227:21)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  256 |                     {kw ? (
+  257 |                       <>
+> 258 |                         <button
+      |                         ^
+  259 |                           onClick={() => toggleFixed(i)}
+  260 |                           className={`flex-1 truncate text-center font-medium transition-...
+  261 |                             isSelected
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <LoadingBoundary name="dashboard/" loading={null}>
+      <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <InnerLayoutRouter url="/admin/das..." tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} ...>
+              <SegmentViewNode type="page" pagePath="admin/dash...">
+                <SegmentTrieNode>
+                <ClientPageRoot Component={function AdminDashboardPage} serverProvidedParams={{...}}>
+                  <AdminDashboardPage params={Promise} searchParams={Promise}>
+                    <div className="space-y-4">
+                      <div>
+                      <DynamicMissionGenerator ...>
+                        <div className="rounded-xl...">
+                          <div>
+                          <div>
+                          <div className="mt-3 space...">
+                            <label>
+                            <div className="grid grid-...">
+                              <div
++                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+-                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+                              >
+                                <button
+                                  onClick={function onClick}
++                                 className="flex-1 truncate text-center font-medium transition-all text-zinc-300 hove..."
+-                                 className="flex w-full items-center justify-center gap-0.5 text-zinc-600 hover:text-..."
++                                 title="colombia (clic para activar)"
+-                                 title={null}
+                                >
++                                 colombia
+-                                 vacío
+                                ...
+                              ...
+                          ...
+                      ...
+              ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at button (<anonymous>)
+    at eval (src\components\admin\DynamicMissionGenerator.tsx:258:25)
+    at Array.map (<anonymous>)
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:227:21)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  256 |                     {kw ? (
+  257 |                       <>
+> 258 |                         <button
+      |                         ^
+  259 |                           onClick={() => toggleFixed(i)}
+  260 |                           className={`flex-1 truncate text-center font-medium transition-...
+  261 |                             isSelected
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <LoadingBoundary name="dashboard/" loading={null}>
+      <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <InnerLayoutRouter url="/admin/das..." tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} ...>
+              <SegmentViewNode type="page" pagePath="admin/dash...">
+                <SegmentTrieNode>
+                <ClientPageRoot Component={function AdminDashboardPage} serverProvidedParams={{...}}>
+                  <AdminDashboardPage params={Promise} searchParams={Promise}>
+                    <div className="space-y-4">
+                      <div>
+                      <DynamicMissionGenerator ...>
+                        <div className="rounded-xl...">
+                          <div>
+                          <div>
+                          <div className="mt-3 space...">
+                            <label>
+                            <div className="grid grid-...">
+                              <div
++                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+-                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+                              >
+                                <button
+                                  onClick={function onClick}
++                                 className="flex-1 truncate text-center font-medium transition-all text-zinc-300 hove..."
+-                                 className="flex w-full items-center justify-center gap-0.5 text-zinc-600 hover:text-..."
++                                 title="colombia (clic para activar)"
+-                                 title={null}
+                                >
++                                 colombia
+-                                 vacío
+                                ...
+                              ...
+                          ...
+                      ...
+              ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at button (<anonymous>)
+    at eval (src\components\admin\DynamicMissionGenerator.tsx:258:25)
+    at Array.map (<anonymous>)
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:227:21)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  256 |                     {kw ? (
+  257 |                       <>
+> 258 |                         <button
+      |                         ^
+  259 |                           onClick={() => toggleFixed(i)}
+  260 |                           className={`flex-1 truncate text-center font-medium transition-...
+  261 |                             isSelected
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <LoadingBoundary name="dashboard/" loading={null}>
+      <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <InnerLayoutRouter url="/admin/das..." tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} ...>
+              <SegmentViewNode type="page" pagePath="admin/dash...">
+                <SegmentTrieNode>
+                <ClientPageRoot Component={function AdminDashboardPage} serverProvidedParams={{...}}>
+                  <AdminDashboardPage params={Promise} searchParams={Promise}>
+                    <div className="space-y-4">
+                      <div>
+                      <DynamicMissionGenerator ...>
+                        <div className="rounded-xl...">
+                          <div>
+                          <div>
+                          <div className="mt-3 space...">
+                            <label>
+                            <div className="grid grid-...">
+                              <div
++                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+-                               className="group flex items-center gap-0.5 rounded-lg border px-1.5 py-1 text-xs trans..."
+                              >
+                                <button
+                                  onClick={function onClick}
++                                 className="flex-1 truncate text-center font-medium transition-all text-zinc-300 hove..."
+-                                 className="flex w-full items-center justify-center gap-0.5 text-zinc-600 hover:text-..."
++                                 title="colombia (clic para activar)"
+-                                 title={null}
+                                >
++                                 colombia
+-                                 vacío
+                                ...
+                              ...
+                          ...
+                      ...
+              ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at button (<anonymous>)
+    at eval (src\components\admin\DynamicMissionGenerator.tsx:258:25)
+    at Array.map (<anonymous>)
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:227:21)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  256 |                     {kw ? (
+  257 |                       <>
+> 258 |                         <button
+      |                         ^
+  259 |                           onClick={() => toggleFixed(i)}
+  260 |                           className={`flex-1 truncate text-center font-medium transition-...
+  261 |                             isSelected
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⨯ ReferenceError: loadKeywords is not defined
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:41:54)
+  39 |   const [selectedLang, setSelectedLang] = useState("en");
+  40 |   const [error, setError] = useState("");
+> 41 |   const [keywords, setKeywords] = useState<string[]>(loadKeywords);
+     |                                                      ^
+  42 |   const [editingIdx, setEditingIdx] = useState<number | null>(null);
+  43 |   const [editingVal, setEditingVal] = useState("");
+  44 |   const [selectedFixed, setSelectedFixed] = useState<Set<number>>(new Set()); {
+  digest: '2885060665'
+}
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[browser] Uncaught ReferenceError: loadKeywords is not defined
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:41:54)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  39 |   const [selectedLang, setSelectedLang] = useState("en");
+  40 |   const [error, setError] = useState("");
+> 41 |   const [keywords, setKeywords] = useState<string[]>(loadKeywords);
+     |                                                      ^
+  42 |   const [editingIdx, setEditingIdx] = useState<number | null>(null);
+  43 |   const [editingVal, setEditingVal] = useState("");
+  44 |   const [selectedFixed, setSelectedFixed] = useState<Set<number>>(new Set());
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+Mistral API error: {
+  object: 'error',
+  message: { detail: [ [Object] ] },
+  type: 'invalid_request_error',
+  param: null,
+  code: null,
+  raw_status_code: 422
+}
+[browser] ./src/app/api/admin/generate-keywords/route.ts
+Error:   x Unexpected character '（'
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :   ^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+  x Expected a semicolon
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :   ^^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+  x Expected ',', got 'ident'
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :     ^^^^^^^^^^^^^^^^^^^^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/api/admin/generate-keywords/route.ts 
+⨯ ./src/app/api/admin/generate-keywords/route.ts
+Error:   x Unexpected character '（'
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :   ^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+  x Expected a semicolon
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :   ^^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+  x Expected ',', got 'ident'
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :     ^^^^^^^^^^^^^^^^^^^^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/api/admin/generate-keywords/route.ts
+⨯ ./src/app/api/admin/generate-keywords/route.ts
+Error:   x Unexpected character '（'
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :   ^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+  x Expected a semicolon
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :   ^^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+  x Expected ',', got 'ident'
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :     ^^^^^^^^^^^^^^^^^^^^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./src/app/api/admin/generate-keywords/route.ts
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename 'C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\.next\dev\cache\webpack\client-development-fallback\0.pack.gz_' -> 'C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\.next\dev\cache\webpack\client-development-fallback\0.pack.gz'
+[browser] Uncaught ModuleBuildError: Module build failed (from ./node_modules/next/dist/build/webpack/loaders/next-swc-loader.js):
+Error:   x Unexpected character '（'
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :   ^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+  x Expected a semicolon
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :   ^^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+  x Expected ',', got 'ident'
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :     ^^^^^^^^^^^^^^^^^^^^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+
+
+Caused by:
+    Syntax Error
+[browser] Uncaught ModuleBuildError: Module build failed (from ./node_modules/next/dist/build/webpack/loaders/next-swc-loader.js):
+Error:   x Unexpected character '（'
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :   ^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+  x Expected a semicolon
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :   ^^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+  x Expected ',', got 'ident'
+     ,-[C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\src\app\api\admin\generate-keywords\route.ts:149:1]
+ 146 |   ko: `{"prompt":"..."} 반환 — 한국어 YouTube 동영상 검색어 1개. 구체적이고, 창의적이며, 전문 용어 사용. 최대 10단어. 키워드 포함.`,
+ 147 |   ar: `أرجع {"prompt":"..."} — عبارة بحث مضغوطة واحدة بالعربية لأفضل فيديوهات يوتيوب. محددة، إبداعية، بمصطلحات تقنية. 10 كلمات كحد أقصى. تضمين الكلمات المفتاحية.`,
+ 148 | 
+ 149 | 例（常にオリジナルを作成）：
+     :     ^^^^^^^^^^^^^^^^^^^^
+ 150 | {"prompt":"ストイシズム 感情コントロール 回復力 神経科学 瞑想 ドキュメンタリー 深掘り"}`,
+ 151 |   hi: `आप अलेक्ज़ेंड्रिया के क्रिएटिव वीडियो क्यूरेटर हैं — YouTube पर सबसे उल्लेखनीय, आँखें खोल देने वाली डॉक्यूमेंट्री खोजने के विशेषज्ञ। एक फिल्म निर्माता, वैज्ञानिक और कहानीकार की तरह सोचें।
+     `----
+
+
+Caused by:
+    Syntax Error
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, rename 'C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\.next\dev\cache\webpack\client-development-fallback\0.pack.gz_' -> 'C:\xampp\htdocs\servidor01\1006_bibliotube\bibliotube\.next\dev\cache\webpack\client-development-fallback\0.pack.gz'
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 24.888501741s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 13.623952248s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 47.806633172s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 41.977896972s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 32.129991279s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 26.430681225s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 9.648036413s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 59.980709248s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 42.051681285s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 36.154193842s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 25.60709339s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 7.988903588s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 16.01881557s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 59.972873855s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 52.964730447s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 29.636044323s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+[browser] Invalid value for prop `value` on <textarea> tag. Either remove it from the element, or pass a string or number value to keep it in the DOM. For details, see https://react.dev/link/attribute-behavior  
+[browser] Uncaught ReferenceError: setPrompt is not defined
+    at onClick (src\components\admin\DynamicMissionGenerator.tsx:366:60)
+    at button (<anonymous>)
+    at eval (src\components\admin\DynamicMissionGenerator.tsx:364:13)
+    at Array.map (<anonymous>)
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:363:13)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  364 | ...ton
+  365 | ...y={lang.code}
+> 366 | ...Click={() => { setSelectedLang(lang.code); setPrompt(""); }}
+      |                                               ^
+  367 | ...assName={`rounded-lg px-3 py-1.5 text-xs font-bold tracking-wide transition-all ${
+  368 | ...selectedLang === lang.code
+  369 | ...  ? "bg-yellow-600/30 text-yellow-300 ring-1 ring-yellow-500/40"
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 47.805532968s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 34.589883693s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+[browser] Uncaught ReferenceError: setPrompt is not defined
+    at onClick (src\components\admin\DynamicMissionGenerator.tsx:366:60)
+    at button (<anonymous>)
+    at eval (src\components\admin\DynamicMissionGenerator.tsx:364:13)
+    at Array.map (<anonymous>)
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:363:13)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  364 | ...ton
+  365 | ...y={lang.code}
+> 366 | ...Click={() => { setSelectedLang(lang.code); setPrompt(""); }}
+      |                                               ^
+  367 | ...assName={`rounded-lg px-3 py-1.5 text-xs font-bold tracking-wide transition-all ${
+  368 | ...selectedLang === lang.code
+  369 | ...  ? "bg-yellow-600/30 text-yellow-300 ring-1 ring-yellow-500/40"
+[browser] Uncaught ReferenceError: setPrompt is not defined
+    at onClick (src\components\admin\DynamicMissionGenerator.tsx:366:60)
+    at button (<anonymous>)
+    at eval (src\components\admin\DynamicMissionGenerator.tsx:364:13)
+    at Array.map (<anonymous>)
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:363:13)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  364 | ...ton
+  365 | ...y={lang.code}
+> 366 | ...Click={() => { setSelectedLang(lang.code); setPrompt(""); }}
+      |                                               ^
+  367 | ...assName={`rounded-lg px-3 py-1.5 text-xs font-bold tracking-wide transition-all ${
+  368 | ...selectedLang === lang.code
+  369 | ...  ? "bg-yellow-600/30 text-yellow-300 ring-1 ring-yellow-500/40"
+[browser] Uncaught ReferenceError: setPrompt is not defined
+    at onClick (src\components\admin\DynamicMissionGenerator.tsx:366:60)
+    at button (<anonymous>)
+    at eval (src\components\admin\DynamicMissionGenerator.tsx:364:13)
+    at Array.map (<anonymous>)
+    at DynamicMissionGenerator (src\components\admin\DynamicMissionGenerator.tsx:363:13)
+    at AdminDashboardPage (src\app\admin\dashboard\page.tsx:53:7)
+  364 | ...ton
+  365 | ...y={lang.code}
+> 366 | ...Click={() => { setSelectedLang(lang.code); setPrompt(""); }}
+      |                                               ^
+  367 | ...assName={`rounded-lg px-3 py-1.5 text-xs font-bold tracking-wide transition-all ${
+  368 | ...selectedLang === lang.code
+  369 | ...  ? "bg-yellow-600/30 text-yellow-300 ring-1 ring-yellow-500/40"
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 54.022332144s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 39.023451152s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 48.149614332s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 37.920979618s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 6.4352659s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
+Google AI error: {
+  error: {
+    code: 429,
+    message: 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      '* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n' +
+      'Please retry in 59.244106526s.',
+    status: 'RESOURCE_EXHAUSTED',
+    details: [ [Object], [Object], [Object] ]
+  }
+}
