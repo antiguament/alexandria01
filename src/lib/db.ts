@@ -1,14 +1,17 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "fs";
 import { join } from "path";
 
-const DATA_DIR = join(process.cwd(), "data");
+function getDataDir() {
+  return join(process.cwd(), "data");
+}
 
 function ensureDir() {
-  if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true });
+  const d = getDataDir();
+  if (!existsSync(d)) mkdirSync(d, { recursive: true });
 }
 
 function filePath(name: string): string {
-  return join(DATA_DIR, `${name}.json`);
+  return join(getDataDir(), `${name}.json`);
 }
 
 function load<T>(name: string): { data: T[]; nextId: number } {
