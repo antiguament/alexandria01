@@ -1,4 +1,12 @@
 {
-  "data": [],
-  "nextId": 1
+  "data": [
+    {
+      "id": "admin-1",
+      "name": "Admin Alexandria",
+      "email": "admin@alexandria.app",
+      "password": "$2b$12$0z0oVdWa1nvRTxrGoBbCV.nTinYzwG0DyeF8r2GERENiKTzsxal0G",
+      "role": "admin"
+    }
+  ],
+  "nextId": 2
 }

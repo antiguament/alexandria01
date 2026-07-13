@@ -35,13 +35,13 @@ async function getDb() {
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   adapter: {
-    createUser: (data) => getAdapter().then((a) => a.createUser!(data)),
-    getUser: (id) => getAdapter().then((a) => a.getUser!(id)),
-    getUserByEmail: (email) => getAdapter().then((a) => a.getUserByEmail!(email)),
-    getUserByAccount: (account) => getAdapter().then((a) => a.getUserByAccount!(account)),
-    updateUser: (data) => getAdapter().then((a) => a.updateUser!(data)),
-    linkAccount: (data) => getAdapter().then((a) => a.linkAccount!(data)),
-  },
+    createUser: async (data) => { const a = await getAdapter(); return a.createUser!(data); },
+    getUser: async (id) => { const a = await getAdapter(); return a.getUser!(id); },
+    getUserByEmail: async (email) => { const a = await getAdapter(); return a.getUserByEmail!(email); },
+    getUserByAccount: async (account) => { const a = await getAdapter(); return a.getUserByAccount!(account); },
+    updateUser: async (data) => { const a = await getAdapter(); return a.updateUser!(data); },
+    linkAccount: async (data) => { const a = await getAdapter(); return a.linkAccount!(data) as any; },
+  } as Adapter,
   session: { strategy: "jwt" },
   providers: [
     Google({

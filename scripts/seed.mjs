@@ -1,6 +1,7 @@
 import { writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import bcrypt from "bcryptjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "data");
@@ -122,8 +123,12 @@ const videoConcepts = [
 ];
 write("videoConcepts", videoConcepts, 11);
 
-// ── Empty collections for runtime data ─────────────────────
-write("users", [], 1);
+// ── Users ───────────────────────────────────────────────────
+const adminPassword = bcrypt.hashSync("admin123", 12);
+const users = [
+  { id: "admin-1", name: "Admin Alexandria", email: "admin@alexandria.app", password: adminPassword, role: "admin" },
+];
+write("users", users, 2);
 write("accounts", [], 1);
 write("userProgress", [], 1);
 write("userStats", [], 1);
