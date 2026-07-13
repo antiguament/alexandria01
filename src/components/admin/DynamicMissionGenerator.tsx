@@ -363,7 +363,7 @@ export function DynamicMissionGenerator({ onTriggerSearch }: DynamicMissionGener
           ].map((lang) => (
             <button
               key={lang.code}
-              onClick={() => { setSelectedLang(lang.code); setPrompt(""); }}
+              onClick={() => { setSelectedLang(lang.code); setPrompts([]); }}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold tracking-wide transition-all ${
                 selectedLang === lang.code
                   ? "bg-yellow-600/30 text-yellow-300 ring-1 ring-yellow-500/40"
