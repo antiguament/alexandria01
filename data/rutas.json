@@ -1,0 +1,104 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "titulo": "Dominio Mental y Productividad Extrema",
+      "slug": "dominio-mental-y-productividad-extrema",
+      "descripcion": "Psicología, estoicismo y enfoque láser para dominar tu mente",
+      "icono": "brain",
+      "color": "#a855f7",
+      "categoriaIds": [
+        1
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "Biohacking y Alto Rendimiento Humano",
+      "slug": "biohacking-y-alto-rendimiento-humano",
+      "descripcion": "Optimiza tu cuerpo, sueño y energía para rendir al máximo",
+      "icono": "heart-pulse",
+      "color": "#ef4444",
+      "categoriaIds": [
+        2
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "Comunicación Fluida e Idiomas Globales",
+      "slug": "comunicacion-fluida-e-idiomas-globales",
+      "descripcion": "Domina idiomas y comunicate con impacto en cualquier cultura",
+      "icono": "globe",
+      "color": "#22d3ee",
+      "categoriaIds": [
+        3
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "Persuasión, Carisma y Marca Personal",
+      "slug": "persuasion-carisma-y-marca-personal",
+      "descripcion": "Oratoria, lenguaje corporal y storytelling para influir",
+      "icono": "mic-2",
+      "color": "#eab308",
+      "categoriaIds": [
+        4
+      ]
+    },
+    {
+      "id": 5,
+      "titulo": "Ingeniería del Futuro y Energías de Vanguardia",
+      "slug": "ingenieria-del-futuro-y-energias-de-vanguardia",
+      "descripcion": "Energía libre, baterías de estado sólido y sistemas off-grid",
+      "icono": "zap",
+      "color": "#fbbf24",
+      "categoriaIds": [
+        5
+      ]
+    },
+    {
+      "id": 6,
+      "titulo": "Hackeo Automotriz y Tecnologías Prácticas",
+      "slug": "hackeo-automotriz-y-tecnologias-practicas",
+      "descripcion": "Retrofitting, domótica, robótica e IoT para creadores",
+      "icono": "car",
+      "color": "#3b82f6",
+      "categoriaIds": [
+        6
+      ]
+    },
+    {
+      "id": 7,
+      "titulo": "Finanzas Modernas y Control de Capital",
+      "slug": "finanzas-modernas-y-control-de-capital",
+      "descripcion": "Blockchain, DeFi, tokenización y protección de activos",
+      "icono": "bitcoin",
+      "color": "#f97316",
+      "categoriaIds": [
+        7
+      ]
+    },
+    {
+      "id": 8,
+      "titulo": "Inteligencia Artificial y Modelos Digitales",
+      "slug": "inteligencia-artificial-y-modelos-digitales",
+      "descripcion": "IA, prompts, SaaS y ciberseguridad para emprendedores digitales",
+      "icono": "cpu",
+      "color": "#06b6d4",
+      "categoriaIds": [
+        8
+      ]
+    },
+    {
+      "id": 9,
+      "titulo": "Asombro, Naturaleza y Relajación",
+      "slug": "asombro-naturaleza-y-relajacion",
+      "descripcion": "Maravillas del mundo, ilusionismo y paisajes sonoros",
+      "icono": "sparkles",
+      "color": "#22c55e",
+      "categoriaIds": [
+        9
+      ]
+    }
+  ],
+  "nextId": 10
+}

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
@@ -8,65 +8,47 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
 
+  const userId = session.user.id;
   const { videoId } = await request.json();
   if (!videoId) {
     return NextResponse.json({ error: "videoId requerido" }, { status: 400 });
   }
 
-  const video = await prisma.video.findUnique({ where: { id: videoId } });
+  const video = await db.videos.findById(videoId);
   if (!video) {
     return NextResponse.json({ error: "Video no encontrado" }, { status: 404 });
   }
 
-  const existing = await prisma.userProgress.findUnique({
-    where: { userId_videoId: { userId: session.user.id, videoId } },
-  });
-
-  if (existing?.status === "completado") {
-    const stats = await prisma.userStats.findUnique({ where: { userId: session.user.id } });
-    return NextResponse.json({ alreadyCompleted: true, stats });
+  const existing = await db.userProgress.findFirst({ userId, videoId } as any);
+  if (existing?.completado) {
+    const stats = await db.userStats.findFirst({ userId } as any);
+    return NextResponse.json({ alreadyCompleted: true, stats: stats ?? { totalPoints: 0, level: 1, videosCompleted: 0 } });
   }
 
-  const [progress] = await prisma.$transaction([
-    prisma.userProgress.upsert({
-      where: { userId_videoId: { userId: session.user.id, videoId } },
-      create: {
-        userId: session.user.id,
-        videoId,
-        status: "completado",
-        completedAt: new Date(),
-      },
-      update: {
-        status: "completado",
-        completedAt: new Date(),
-      },
-    }),
-  ]);
+  if (existing) {
+    await db.userProgress.update(existing.id, { completado: true } as any);
+  } else {
+    await db.userProgress.create({ userId, videoId, completado: true } as any);
+  }
 
-  const concepts = await prisma.videoConcept.findMany({ where: { videoId } });
+  const concepts = await db.videoConcepts.findMany({ videoId } as any);
   const pointsEarned = concepts.reduce((sum, c) => sum + c.pointsValue, 0);
 
-  const stats = await prisma.userStats.upsert({
-    where: { userId: session.user.id },
-    create: {
-      userId: session.user.id,
-      totalPoints: pointsEarned,
-      videosCompleted: 1,
-      level: pointsEarned >= 1000 ? Math.floor(pointsEarned / 1000) + 1 : 1,
-    },
-    update: {
-      totalPoints: { increment: pointsEarned },
-      videosCompleted: { increment: 1 },
-    },
-  });
-
-  const newLevel = Math.floor(stats.totalPoints / 1000) + 1;
-  if (newLevel > stats.level) {
-    await prisma.userStats.update({
-      where: { userId: session.user.id },
-      data: { level: newLevel },
-    });
-    stats.level = newLevel;
+  let stats = await db.userStats.findFirst({ userId } as any);
+  if (stats) {
+    stats = await db.userStats.update(stats.id, {
+      totalVistos: (stats.totalVistos ?? 0) + 1,
+      totalScore: (stats.totalScore ?? 0) + pointsEarned,
+      puntosTotales: (stats.puntosTotales ?? 0) + pointsEarned,
+    } as any);
+  } else {
+    stats = await db.userStats.create({
+      userId,
+      totalVistos: 1,
+      totalRatings: 0,
+      totalScore: pointsEarned,
+      puntosTotales: pointsEarned,
+    } as any);
   }
 
   return NextResponse.json({

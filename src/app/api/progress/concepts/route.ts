@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
 
 export async function GET() {
@@ -8,25 +8,14 @@ export async function GET() {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
 
-  const completed = await prisma.userProgress.findMany({
-    where: { userId: session.user.id, status: "completado" },
-    select: { videoId: true },
-  });
-
+  const completed = await db.userProgress.findMany({ userId: session.user.id, completado: true } as any);
   const videoIds = completed.map((p) => p.videoId);
-  const concepts = await prisma.videoConcept.findMany({
-    where: { videoId: { in: videoIds } },
-    select: { conceptName: true, pointsValue: true },
-  });
-
-  const allConcepts = await prisma.videoConcept.findMany({
-    select: { id: true, conceptName: true, pointsValue: true, videoId: true },
-  });
-
+  const allConcepts = await db.videoConcepts.findAll();
+  const concepts = allConcepts.filter((c) => videoIds.includes(c.videoId));
   const unlockedSet = new Set(concepts.map((c) => c.conceptName));
 
   return NextResponse.json({
-    unlocked: concepts,
+    unlocked: concepts.map((c) => ({ conceptName: c.conceptName, pointsValue: c.pointsValue })),
     total: allConcepts.length,
     tree: allConcepts.map((c) => ({
       id: c.id,

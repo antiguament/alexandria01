@@ -1,0 +1,68 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "nombre": "Dominio Mental y Productividad Extrema",
+      "icono": "brain",
+      "color": "#a855f7",
+      "descripcion": "Psicología, estoicismo y enfoque láser para dominar tu mente"
+    },
+    {
+      "id": 2,
+      "nombre": "Biohacking y Alto Rendimiento Humano",
+      "icono": "heart-pulse",
+      "color": "#ef4444",
+      "descripcion": "Optimiza tu cuerpo, sueño y energía para rendir al máximo"
+    },
+    {
+      "id": 3,
+      "nombre": "Comunicación Fluida e Idiomas Globales",
+      "icono": "globe",
+      "color": "#22d3ee",
+      "descripcion": "Domina idiomas y comunicate con impacto en cualquier cultura"
+    },
+    {
+      "id": 4,
+      "nombre": "Persuasión, Carisma y Marca Personal",
+      "icono": "mic-2",
+      "color": "#eab308",
+      "descripcion": "Oratoria, lenguaje corporal y storytelling para influir"
+    },
+    {
+      "id": 5,
+      "nombre": "Ingeniería del Futuro y Energías de Vanguardia",
+      "icono": "zap",
+      "color": "#fbbf24",
+      "descripcion": "Energía libre, baterías de estado sólido y sistemas off-grid"
+    },
+    {
+      "id": 6,
+      "nombre": "Hackeo Automotriz y Tecnologías Prácticas",
+      "icono": "car",
+      "color": "#3b82f6",
+      "descripcion": "Retrofitting, domótica, robótica e IoT para creadores"
+    },
+    {
+      "id": 7,
+      "nombre": "Finanzas Modernas y Control de Capital",
+      "icono": "bitcoin",
+      "color": "#f97316",
+      "descripcion": "Blockchain, DeFi, tokenización y protección de activos"
+    },
+    {
+      "id": 8,
+      "nombre": "Inteligencia Artificial y Modelos Digitales",
+      "icono": "cpu",
+      "color": "#06b6d4",
+      "descripcion": "IA, prompts, SaaS y ciberseguridad para emprendedores digitales"
+    },
+    {
+      "id": 9,
+      "nombre": "Asombro, Naturaleza y Relajación",
+      "icono": "sparkles",
+      "color": "#22c55e",
+      "descripcion": "Maravillas del mundo, ilusionismo y paisajes sonoros"
+    }
+  ],
+  "nextId": 10
+}

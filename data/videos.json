@@ -1,0 +1,131 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "moduloId": 1,
+      "youtubeId": "X3n3bP3s0YU",
+      "tituloPersonalizado": "Asymmetric Risk: The Psychology of Extreme Wealth",
+      "canalNombre": "Wealth Mindset Lab",
+      "canalUrl": "https://youtube.com/@wealthmindsetlab",
+      "thumbnailUrl": "https://i.ytimg.com/vi/X3n3bP3s0YU/hqdefault.jpg",
+      "duracion": 900,
+      "orden": 1,
+      "activo": true,
+      "scoreAlexandria": 12.5
+    },
+    {
+      "id": 2,
+      "moduloId": 1,
+      "youtubeId": "KfLx1J7i3pY",
+      "tituloPersonalizado": "Breaking Generational Scarcity Patterns Forever",
+      "canalNombre": "Abundance Academy",
+      "canalUrl": "https://youtube.com/@abundanceacademy",
+      "thumbnailUrl": "https://i.ytimg.com/vi/KfLx1J7i3pY/hqdefault.jpg",
+      "duracion": 1500,
+      "orden": 2,
+      "activo": true,
+      "scoreAlexandria": 9.4
+    },
+    {
+      "id": 3,
+      "moduloId": 7,
+      "youtubeId": "4xhcABwu3Gw",
+      "tituloPersonalizado": "El Abecedario en Inglés + Pronunciación",
+      "canalNombre": "Learn English with Camille",
+      "canalUrl": "https://youtube.com/@learnenglishwithcamille",
+      "thumbnailUrl": "https://i.ytimg.com/vi/4xhcABwu3Gw/hqdefault.jpg",
+      "duracion": 280,
+      "orden": 1,
+      "activo": true
+    },
+    {
+      "id": 4,
+      "moduloId": 7,
+      "youtubeId": "6lE4O6fXpgs",
+      "tituloPersonalizado": "Saludos y Presentaciones",
+      "canalNombre": "Simple-ESL",
+      "canalUrl": "https://youtube.com/@simple-esl",
+      "thumbnailUrl": "https://i.ytimg.com/vi/6lE4O6fXpgs/hqdefault.jpg",
+      "duracion": 600,
+      "orden": 2,
+      "activo": true
+    },
+    {
+      "id": 5,
+      "moduloId": 8,
+      "youtubeId": "H7Xz8J3k2L1",
+      "tituloPersonalizado": "Global Accent Comprehension for Business",
+      "canalNombre": "Business English Pro",
+      "canalUrl": "https://youtube.com/@businessenglishpro",
+      "thumbnailUrl": "https://i.ytimg.com/vi/H7Xz8J3k2L1/hqdefault.jpg",
+      "duracion": 720,
+      "orden": 1,
+      "activo": true,
+      "scoreAlexandria": 8.7
+    },
+    {
+      "id": 6,
+      "moduloId": 13,
+      "youtubeId": "M8C8dHQE2Ro",
+      "tituloPersonalizado": "Magnetic Motor Prototypes: High Efficiency Overunity Test",
+      "canalNombre": "Free Energy Research",
+      "canalUrl": "https://youtube.com/@freeenergyresearch",
+      "thumbnailUrl": "https://i.ytimg.com/vi/M8C8dHQE2Ro/hqdefault.jpg",
+      "duracion": 1200,
+      "orden": 1,
+      "activo": true,
+      "scoreAlexandria": 15.2
+    },
+    {
+      "id": 7,
+      "moduloId": 15,
+      "youtubeId": "0elhIcPVtKE",
+      "tituloPersonalizado": "Cómo funcionan los paneles solares",
+      "canalNombre": "U.S. Department of Energy",
+      "canalUrl": "https://youtube.com/@energy",
+      "thumbnailUrl": "https://i.ytimg.com/vi/0elhIcPVtKE/hqdefault.jpg",
+      "duracion": 150,
+      "orden": 1,
+      "activo": true
+    },
+    {
+      "id": 8,
+      "moduloId": 22,
+      "youtubeId": "eYoe2pKgZhs",
+      "tituloPersonalizado": "Tu primer script de automatización en Python",
+      "canalNombre": "Dr Python",
+      "canalUrl": "https://youtube.com/@drpython",
+      "thumbnailUrl": "https://i.ytimg.com/vi/eYoe2pKgZhs/hqdefault.jpg",
+      "duracion": 1200,
+      "orden": 1,
+      "activo": true
+    },
+    {
+      "id": 9,
+      "moduloId": 25,
+      "youtubeId": "9Qn9W1yT2qM",
+      "tituloPersonalizado": "Deep Ocean Secrets: Extreme Bioluminescence Documentary",
+      "canalNombre": "Planet Earth 4K",
+      "canalUrl": "https://youtube.com/@planetearth4k",
+      "thumbnailUrl": "https://i.ytimg.com/vi/9Qn9W1yT2qM/hqdefault.jpg",
+      "duracion": 1800,
+      "orden": 1,
+      "activo": true,
+      "scoreAlexandria": 22.1
+    },
+    {
+      "id": 10,
+      "moduloId": 26,
+      "youtubeId": "6K7KjFh2lp0",
+      "tituloPersonalizado": "Close-Up Magic That Defies Logic: Expert Tutorial",
+      "canalNombre": "Magic Revealed",
+      "canalUrl": "https://youtube.com/@magicrevealed",
+      "thumbnailUrl": "https://i.ytimg.com/vi/6K7KjFh2lp0/hqdefault.jpg",
+      "duracion": 600,
+      "orden": 1,
+      "activo": true,
+      "scoreAlexandria": 18.3
+    }
+  ],
+  "nextId": 11
+}

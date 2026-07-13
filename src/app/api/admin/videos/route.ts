@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/lib/db";
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
@@ -16,20 +16,19 @@ export async function POST(request: NextRequest) {
     orden,
   } = body;
 
-  const video = await prisma.video.create({
-    data: {
-      moduloId,
-      youtubeId,
-      tituloPersonalizado,
-      resumen,
-      notasTecnicas,
-      canalNombre,
-      canalUrl,
-      duracion,
-      thumbnailUrl,
-      orden,
-    },
-  });
+  const video = await db.videos.create({
+    moduloId,
+    youtubeId,
+    tituloPersonalizado,
+    resumen,
+    notasTecnicas,
+    canalNombre,
+    canalUrl,
+    duracion,
+    thumbnailUrl,
+    orden,
+    activo: true,
+  } as any);
 
   return NextResponse.json(video, { status: 201 });
 }
@@ -38,10 +37,7 @@ export async function PUT(request: NextRequest) {
   const body = await request.json();
   const { id, ...data } = body;
 
-  const video = await prisma.video.update({
-    where: { id },
-    data,
-  });
+  const video = await db.videos.update(id, data as any);
 
   return NextResponse.json(video);
 }
@@ -54,6 +50,6 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ error: "ID requerido" }, { status: 400 });
   }
 
-  await prisma.video.delete({ where: { id } });
+  await db.videos.remove(id);
   return NextResponse.json({ success: true });
 }

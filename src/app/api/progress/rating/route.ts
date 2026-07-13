@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
@@ -8,22 +8,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
 
+  const userId = session.user.id;
   const { videoId, rating } = await request.json();
   if (!videoId || !rating || rating < 1 || rating > 5) {
     return NextResponse.json({ error: "videoId y rating (1-5) requeridos" }, { status: 400 });
   }
 
-  await prisma.userProgress.upsert({
-    where: { userId_videoId: { userId: session.user.id, videoId } },
-    create: {
-      userId: session.user.id,
-      videoId,
-      ratingGiven: rating,
-    },
-    update: {
-      ratingGiven: rating,
-    },
-  });
+  const existing = await db.userProgress.findFirst({ userId, videoId } as any);
+  if (existing) {
+    await db.userProgress.update(existing.id, { rating } as any);
+  } else {
+    await db.userProgress.create({ userId, videoId, completado: false, rating } as any);
+  }
 
   return NextResponse.json({ success: true });
 }

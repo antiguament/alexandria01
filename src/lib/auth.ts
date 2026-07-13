@@ -1,12 +1,12 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import Credentials from "next-auth/providers/credentials";
-import { PrismaAdapter } from "@auth/prisma-adapter";
-import { prisma } from "./prisma";
+import type { Adapter } from "next-auth/adapters";
 
 declare module "next-auth" {
   interface User {
     role?: string;
+    password?: string | null;
   }
   interface Session {
     user: {
@@ -19,8 +19,29 @@ declare module "next-auth" {
   }
 }
 
+let _adapter: Adapter | undefined;
+async function getAdapter(): Promise<Adapter> {
+  if (!_adapter) {
+    const { JsonAdapter } = await import("./json-adapter");
+    _adapter = JsonAdapter();
+  }
+  return _adapter;
+}
+
+async function getDb() {
+  const { db } = await import("./db");
+  return db;
+}
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
-  adapter: PrismaAdapter(prisma),
+  adapter: {
+    createUser: (data) => getAdapter().then((a) => a.createUser!(data)),
+    getUser: (id) => getAdapter().then((a) => a.getUser!(id)),
+    getUserByEmail: (email) => getAdapter().then((a) => a.getUserByEmail!(email)),
+    getUserByAccount: (account) => getAdapter().then((a) => a.getUserByAccount!(account)),
+    updateUser: (data) => getAdapter().then((a) => a.updateUser!(data)),
+    linkAccount: (data) => getAdapter().then((a) => a.linkAccount!(data)),
+  },
   session: { strategy: "jwt" },
   providers: [
     Google({
@@ -35,52 +56,29 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
-
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email as string },
-        });
-
+        const db = await getDb();
+        const user = await db.users.findFirst({ email: credentials.email as string } as any);
         if (!user?.password) return null;
-
         const bcrypt = await import("bcryptjs");
-        const valid = await bcrypt.compare(
-          credentials.password as string,
-          user.password
-        );
-
+        const valid = await bcrypt.compare(credentials.password as string, user.password);
         if (!valid) return null;
-
-        return {
-          id: user.id,
-          email: user.email,
-          name: user.name,
-          image: user.image,
-          role: user.role,
-        };
+        return { id: user.id, email: user.email, name: user.name, image: user.image, role: user.role };
       },
     }),
   ],
-  pages: {
-    signIn: "/auth/signin",
-  },
+  pages: { signIn: "/auth/signin" },
   callbacks: {
     async jwt({ token, user }) {
-      if (user) {
-        token.sub = user.id;
-        token.role = user.role || "user";
-      }
+      if (user) { token.sub = user.id; token.role = user.role || "user"; }
       return token;
     },
     async session({ session, token }) {
       if (session.user && token.sub) {
         session.user.id = token.sub;
-        if (token.role) {
-          session.user.role = token.role as string;
-        } else {
-          const dbUser = await prisma.user.findUnique({
-            where: { id: token.sub },
-            select: { role: true },
-          });
+        if (token.role) { session.user.role = token.role as string; }
+        else {
+          const db = await getDb();
+          const dbUser = await db.users.findById(token.sub);
           session.user.role = dbUser?.role ?? "user";
         }
       }

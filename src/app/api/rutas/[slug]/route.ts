@@ -1,32 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { db, getRutasConCategorias } from "@/lib/db";
 
 export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
-  const ruta = await prisma.ruta.findUnique({
-    where: { slug },
-    include: {
-      categorias: {
-        include: { categoria: true },
-      },
-      modulos: {
-        include: {
-          videos: {
-            where: { activo: true },
-            orderBy: { orden: "asc" },
-          },
-        },
-        orderBy: { orden: "asc" },
-      },
-    },
-  });
-
+  const rutas = getRutasConCategorias();
+  const ruta = rutas.find((r) => r.slug === slug);
   if (!ruta) {
     return NextResponse.json({ error: "Ruta no encontrada" }, { status: 404 });
   }
-
-  return NextResponse.json(ruta);
+  const modulos = (await db.modulos.findAll())
+    .filter((m) => m.rutaId === ruta.id)
+    .sort((a, b) => a.orden - b.orden);
+  const videos = (await db.videos.findMany({ activo: true } as any))
+    .sort((a, b) => a.orden - b.orden);
+  return NextResponse.json({
+    ...ruta,
+    modulos: modulos.map((m) => ({
+      ...m,
+      videos: videos.filter((v) => v.moduloId === m.id),
+    })),
+  });
 }

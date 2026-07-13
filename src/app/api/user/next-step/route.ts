@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
 
 export async function GET() {
@@ -9,106 +9,54 @@ export async function GET() {
   }
 
   const userId = session.user.id;
+  const allProgress = await db.userProgress.findAll();
+  const userProgress = allProgress.filter((p) => p.userId === userId);
+  const modulos = await db.modulos.findAll();
+  const rutas = await db.rutas.findAll();
+  const allVideos = (await db.videos.findMany({ activo: true } as any));
 
-  const lastIncomplete = await prisma.userProgress.findFirst({
-    where: { userId, status: "viendo" },
-    orderBy: { id: "desc" },
-    include: {
-      video: {
-        include: {
-          modulo: {
-            include: {
-              ruta: { select: { id: true, titulo: true, slug: true } },
-            },
-          },
-        },
-      },
-    },
-  });
-
-  if (lastIncomplete) {
-    const v = lastIncomplete.video;
-    return NextResponse.json({
-      type: "continue",
+  function buildResponse(v: any, type: string) {
+    const m = modulos.find((mod) => mod.id === v.moduloId);
+    const r = m ? rutas.find((ru) => ru.id === m.rutaId) : null;
+    return {
+      type,
       videoId: v.id,
       youtubeId: v.youtubeId,
       titulo: v.tituloPersonalizado,
       thumbnailUrl: v.thumbnailUrl,
       duracion: v.duracion,
-      moduloTitulo: v.modulo.titulo,
-      rutaTitulo: v.modulo.ruta.titulo,
-      rutaSlug: v.modulo.ruta.slug,
-    });
+      moduloTitulo: m?.titulo ?? "",
+      rutaTitulo: r?.titulo ?? "",
+      rutaSlug: r?.slug ?? "",
+    };
   }
 
-  const lastCompleted = await prisma.userProgress.findFirst({
-    where: { userId, status: "completado" },
-    orderBy: { id: "desc" },
-    include: {
-      video: { select: { moduloId: true, orden: true } },
-    },
-  });
+  const completedIds = new Set(userProgress.filter((p) => p.completado).map((p) => p.videoId));
+  const completedVideos = allVideos.filter((v) => completedIds.has(v.id));
+  const lastCompleted = completedVideos.sort((a, b) => a.orden - b.orden).pop();
 
   if (lastCompleted) {
-    const nextVideo = await prisma.video.findFirst({
-      where: {
-        moduloId: lastCompleted.video.moduloId,
-        activo: true,
-        orden: { gt: lastCompleted.video.orden },
-      },
-      orderBy: { orden: "asc" },
-      include: {
-        modulo: {
-          include: {
-            ruta: { select: { id: true, titulo: true, slug: true } },
-          },
-        },
-      },
-    });
-
-    if (nextVideo) {
-      return NextResponse.json({
-        type: "next",
-        videoId: nextVideo.id,
-        youtubeId: nextVideo.youtubeId,
-        titulo: nextVideo.tituloPersonalizado,
-        thumbnailUrl: nextVideo.thumbnailUrl,
-        duracion: nextVideo.duracion,
-        moduloTitulo: nextVideo.modulo.titulo,
-        rutaTitulo: nextVideo.modulo.ruta.titulo,
-        rutaSlug: nextVideo.modulo.ruta.slug,
-      });
+    const nextInModulo = allVideos
+      .filter((v) => v.moduloId === lastCompleted.moduloId && v.orden > lastCompleted.orden)
+      .sort((a, b) => a.orden - b.orden)[0];
+    if (nextInModulo) return NextResponse.json(buildResponse(nextInModulo, "next"));
+    const currentModulo = modulos.find((m) => m.id === lastCompleted.moduloId);
+    if (currentModulo) {
+      const nextModulo = modulos
+        .filter((m) => m.rutaId === currentModulo.rutaId && m.orden > currentModulo.orden)
+        .sort((a, b) => a.orden - b.orden)[0];
+      if (nextModulo) {
+        const firstInModulo = allVideos
+          .filter((v) => v.moduloId === nextModulo.id)
+          .sort((a, b) => a.orden - b.orden)[0];
+        if (firstInModulo) return NextResponse.json(buildResponse(firstInModulo, "next"));
+      }
     }
   }
 
-  const firstUnwatched = await prisma.video.findFirst({
-    where: {
-      activo: true,
-      userProgress: { none: { userId } },
-    },
-    orderBy: [{ modulo: { rutaId: "asc" } }, { modulo: { orden: "asc" } }, { orden: "asc" }],
-    include: {
-      modulo: {
-        include: {
-          ruta: { select: { id: true, titulo: true, slug: true } },
-        },
-      },
-    },
-  });
-
-  if (firstUnwatched) {
-    return NextResponse.json({
-      type: "next",
-      videoId: firstUnwatched.id,
-      youtubeId: firstUnwatched.youtubeId,
-      titulo: firstUnwatched.tituloPersonalizado,
-      thumbnailUrl: firstUnwatched.thumbnailUrl,
-      duracion: firstUnwatched.duracion,
-      moduloTitulo: firstUnwatched.modulo.titulo,
-      rutaTitulo: firstUnwatched.modulo.ruta.titulo,
-      rutaSlug: firstUnwatched.modulo.ruta.slug,
-    });
-  }
+  const watchedIds = new Set(userProgress.map((p) => p.videoId));
+  const firstUnwatched = allVideos.find((v) => !watchedIds.has(v.id));
+  if (firstUnwatched) return NextResponse.json(buildResponse(firstUnwatched, "next"));
 
   return NextResponse.json({ type: "done" });
 }

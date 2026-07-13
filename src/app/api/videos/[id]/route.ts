@@ -1,37 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/lib/db";
 
 export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const video = await prisma.video.findUnique({
-    where: { id: parseInt(id, 10) },
-    include: {
-      modulo: {
-        include: {
-          ruta: {
-            include: {
-              modulos: {
-                include: {
-                  videos: {
-                    where: { activo: true },
-                    orderBy: { orden: "asc" },
-                  },
-                },
-                orderBy: { orden: "asc" },
-              },
-            },
-          },
-        },
-      },
-    },
-  });
-
+  const video = await db.videos.findById(parseInt(id, 10));
   if (!video) {
     return NextResponse.json({ error: "Video no encontrado" }, { status: 404 });
   }
-
-  return NextResponse.json(video);
+  const modulo = video.moduloId ? await db.modulos.findById(video.moduloId) : null;
+  const ruta = modulo?.rutaId ? await db.rutas.findById(modulo.rutaId) : null;
+  const modulos = ruta ? (await db.modulos.findMany({ rutaId: ruta.id } as any))
+    .sort((a, b) => a.orden - b.orden) : [];
+  const videos = (await db.videos.findMany({ activo: true } as any))
+    .sort((a, b) => a.orden - b.orden);
+  return NextResponse.json({
+    ...video,
+    modulo: modulo ? {
+      ...modulo,
+      ruta: ruta ? {
+        ...ruta,
+        modulos: modulos.map((m) => ({
+          ...m,
+          videos: videos.filter((v) => v.moduloId === m.id),
+        })),
+      } : null,
+    } : null,
+  });
 }

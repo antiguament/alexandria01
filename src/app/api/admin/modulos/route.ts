@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/lib/db";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -9,10 +9,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "rutaId requerido" }, { status: 400 });
   }
 
-  const modulos = await prisma.modulo.findMany({
-    where: { rutaId: parseInt(rutaId, 10) },
-    orderBy: { orden: "asc" },
-  });
+  const modulos = (await db.modulos.findMany({ rutaId: parseInt(rutaId, 10) } as any))
+    .sort((a, b) => a.orden - b.orden);
 
   return NextResponse.json(modulos);
 }
@@ -21,9 +19,9 @@ export async function POST(request: NextRequest) {
   const body = await request.json();
   const { rutaId, titulo, descripcion, orden, nivel } = body;
 
-  const modulo = await prisma.modulo.create({
-    data: { rutaId, titulo, descripcion, orden, nivel },
-  });
+  const modulo = await db.modulos.create({
+    rutaId, titulo, descripcion, orden, nivel,
+  } as any);
 
   return NextResponse.json(modulo, { status: 201 });
 }
@@ -32,10 +30,7 @@ export async function PUT(request: NextRequest) {
   const body = await request.json();
   const { id, titulo, descripcion, orden, nivel } = body;
 
-  const modulo = await prisma.modulo.update({
-    where: { id },
-    data: { titulo, descripcion, orden, nivel },
-  });
+  const modulo = await db.modulos.update(id, { titulo, descripcion, orden, nivel } as any);
 
   return NextResponse.json(modulo);
 }
@@ -48,6 +43,6 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ error: "ID requerido" }, { status: 400 });
   }
 
-  await prisma.modulo.delete({ where: { id } });
+  await db.modulos.remove(id);
   return NextResponse.json({ success: true });
 }

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/lib/db";
 
 export async function POST(req: Request) {
   try {
@@ -13,7 +13,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const existing = await prisma.user.findUnique({ where: { email } });
+    const existing = await db.users.findFirst({ email } as any);
     if (existing) {
       return NextResponse.json(
         { error: "El email ya está registrado" },
@@ -22,9 +22,9 @@ export async function POST(req: Request) {
     }
 
     const hashedPassword = await bcrypt.hash(password, 12);
-    const user = await prisma.user.create({
-      data: { name, email, password: hashedPassword, role: "user" },
-    });
+    const user = await db.users.create({
+      name, email, password: hashedPassword, role: "user",
+    } as any);
 
     return NextResponse.json({
       id: user.id,

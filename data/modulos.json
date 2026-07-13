@@ -1,0 +1,194 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "rutaId": 1,
+      "titulo": "Psicología de la Abundancia y Desbloqueo del Éxito",
+      "orden": 1,
+      "nivel": "principiante"
+    },
+    {
+      "id": 2,
+      "rutaId": 1,
+      "titulo": "Filosofía Estoica y Control Emocional ante la Crisis",
+      "orden": 2,
+      "nivel": "intermedio"
+    },
+    {
+      "id": 3,
+      "rutaId": 1,
+      "titulo": "Hackeo de la Atención Digital y Enfoque Láser (Deep Work)",
+      "orden": 3,
+      "nivel": "avanzado"
+    },
+    {
+      "id": 4,
+      "rutaId": 2,
+      "titulo": "Arquitectura del Sueño Reparador y Energía Matutina",
+      "orden": 1,
+      "nivel": "principiante"
+    },
+    {
+      "id": 5,
+      "rutaId": 2,
+      "titulo": "Nutrición Cerebral, Ayuno Inteligente y Enfoque",
+      "orden": 2,
+      "nivel": "intermedio"
+    },
+    {
+      "id": 6,
+      "rutaId": 2,
+      "titulo": "Rutinas de Desconexión y Longevidad Funcional",
+      "orden": 3,
+      "nivel": "avanzado"
+    },
+    {
+      "id": 7,
+      "rutaId": 3,
+      "titulo": "Inglés de Alta Esfera y Negociación Internacional",
+      "orden": 1,
+      "nivel": "principiante"
+    },
+    {
+      "id": 8,
+      "rutaId": 3,
+      "titulo": "Inmersión Cultural y Comprensión de Acentos del Mundo",
+      "orden": 2,
+      "nivel": "intermedio"
+    },
+    {
+      "id": 9,
+      "rutaId": 3,
+      "titulo": "Vocabulario Clave para el Comercio y Startups Globales",
+      "orden": 3,
+      "nivel": "avanzado"
+    },
+    {
+      "id": 10,
+      "rutaId": 4,
+      "titulo": "Lenguaje Corporal de Poder y Presencia Ejecutiva",
+      "orden": 1,
+      "nivel": "principiante"
+    },
+    {
+      "id": 11,
+      "rutaId": 4,
+      "titulo": "El Arte de Hablar en Público y Storytelling Persuasivo",
+      "orden": 2,
+      "nivel": "intermedio"
+    },
+    {
+      "id": 12,
+      "rutaId": 4,
+      "titulo": "Copywriting y Redacción Estratégica para Enamorar Audiencias",
+      "orden": 3,
+      "nivel": "avanzado"
+    },
+    {
+      "id": 13,
+      "rutaId": 5,
+      "titulo": "Principios de Motores Magnéticos y Energía Auto-sustentable",
+      "orden": 1,
+      "nivel": "principiante"
+    },
+    {
+      "id": 14,
+      "rutaId": 5,
+      "titulo": "Avances en Baterías de Estado Sólido y Celdas de Hidrógeno",
+      "orden": 2,
+      "nivel": "intermedio"
+    },
+    {
+      "id": 15,
+      "rutaId": 5,
+      "titulo": "Sistemas de Energía Renovable e Independencia de la Red (Off-Grid)",
+      "orden": 3,
+      "nivel": "avanzado"
+    },
+    {
+      "id": 16,
+      "rutaId": 6,
+      "titulo": "Conversión de Motores Térmicos a Eléctricos (DIY Retrofitting)",
+      "orden": 1,
+      "nivel": "principiante"
+    },
+    {
+      "id": 17,
+      "rutaId": 6,
+      "titulo": "Domótica, Automatización de Espacios e Internet de las Cosas",
+      "orden": 2,
+      "nivel": "intermedio"
+    },
+    {
+      "id": 18,
+      "rutaId": 6,
+      "titulo": "Robótica Aplicada e Impresión de Componentes Mecánicos",
+      "orden": 3,
+      "nivel": "avanzado"
+    },
+    {
+      "id": 19,
+      "rutaId": 7,
+      "titulo": "Ecosistema Cripto, Contratos Inteligentes y Web3 Básica",
+      "orden": 1,
+      "nivel": "principiante"
+    },
+    {
+      "id": 20,
+      "rutaId": 7,
+      "titulo": "Tokenización de Propiedades y Nuevos Modelos Inmobiliarios",
+      "orden": 2,
+      "nivel": "intermedio"
+    },
+    {
+      "id": 21,
+      "rutaId": 7,
+      "titulo": "Estrategias de Inversión Asimétrica y Protección de Activos",
+      "orden": 3,
+      "nivel": "avanzado"
+    },
+    {
+      "id": 22,
+      "rutaId": 8,
+      "titulo": "Ingeniería de Prompts y Automatización con Agentes de IA",
+      "orden": 1,
+      "nivel": "principiante"
+    },
+    {
+      "id": 23,
+      "rutaId": 8,
+      "titulo": "Creación y Arquitectura de Negocios Escalables (SaaS / Apps)",
+      "orden": 2,
+      "nivel": "intermedio"
+    },
+    {
+      "id": 24,
+      "rutaId": 8,
+      "titulo": "Ciberseguridad Básica y Privacidad Digital para Emprendedores",
+      "orden": 3,
+      "nivel": "avanzado"
+    },
+    {
+      "id": 25,
+      "rutaId": 9,
+      "titulo": "Maravillas Ocultas del Planeta y Paisajes Visuales 4K",
+      "orden": 1,
+      "nivel": "principiante"
+    },
+    {
+      "id": 26,
+      "rutaId": 9,
+      "titulo": "Ilusionismo, Geometría Sagrada y Misterios del Cosmos",
+      "orden": 2,
+      "nivel": "intermedio"
+    },
+    {
+      "id": 27,
+      "rutaId": 9,
+      "titulo": "Humor Inteligente, Experimentos Sociales y Paisajes Sonoros (ASMR)",
+      "orden": 3,
+      "nivel": "avanzado"
+    }
+  ],
+  "nextId": 28
+}

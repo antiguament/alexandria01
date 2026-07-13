@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/lib/db";
 import { getTranscript } from "@/lib/youtube-transcript";
 import { chatCompletion } from "@/lib/mistral";
 
@@ -9,11 +9,7 @@ export async function GET(
 ) {
   const { id } = await params;
 
-  const video = await prisma.video.findUnique({
-    where: { id: parseInt(id, 10) },
-    select: { id: true, youtubeId: true, notasTecnicas: true },
-  });
-
+  const video = await db.videos.findById(parseInt(id, 10));
   if (!video) {
     return NextResponse.json({ error: "Video no encontrado" }, { status: 404 });
   }
@@ -35,10 +31,7 @@ export async function GET(
     const translatedText = result.content;
 
     if (translatedText && video.notasTecnicas !== translatedText) {
-      await prisma.video.update({
-        where: { id: video.id },
-        data: { notasTecnicas: translatedText },
-      });
+      await db.videos.update(video.id, { notasTecnicas: translatedText } as any);
     }
 
     return NextResponse.json({

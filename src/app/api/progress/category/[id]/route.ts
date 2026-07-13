@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { db } from "@/lib/db";
 import { auth } from "@/lib/auth";
 
 export async function GET(
@@ -14,33 +14,19 @@ export async function GET(
   const { id } = await params;
   const categoriaId = parseInt(id, 10);
 
-  const rutas = await prisma.ruta.findMany({
-    where: {
-      categorias: { some: { categoriaId } },
-      activo: true,
-    },
-    include: {
-      modulos: {
-        include: {
-          videos: {
-            where: { activo: true },
-            select: { id: true, tituloPersonalizado: true },
-          },
-        },
-      },
-    },
-  });
+  const rutas = (await db.rutas.findAll()).filter((r) => (r.categoriaIds ?? []).includes(categoriaId));
+  const modulos = await db.modulos.findAll();
+  const videos = await db.videos.findMany({ activo: true } as any);
 
-  const allVideoIds = rutas.flatMap((r) => r.modulos.flatMap((m) => m.videos.map((v) => v.id)));
+  const rutaIds = rutas.map((r) => r.id);
+  const moduloIds = modulos.filter((m) => rutaIds.includes(m.rutaId)).map((m) => m.id);
+  const allVideoIds = videos.filter((v) => moduloIds.includes(v.moduloId)).map((v) => v.id);
   const totalVideos = allVideoIds.length;
 
-  const completed = await prisma.userProgress.count({
-    where: {
-      userId: session.user.id,
-      videoId: { in: allVideoIds },
-      status: "completado",
-    },
-  });
+  const allProgress = await db.userProgress.findAll();
+  const completed = allProgress.filter(
+    (p) => p.userId === session.user.id && allVideoIds.includes(p.videoId) && p.completado
+  ).length;
 
   return NextResponse.json({
     categoriaId,

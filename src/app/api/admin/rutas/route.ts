@@ -1,68 +1,38 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { db, getRutasConCategorias } from "@/lib/db";
 
 export async function GET() {
-  const rutas = await prisma.ruta.findMany({
-    include: {
-      categorias: { include: { categoria: true } },
-      modulos: { include: { videos: true } },
-    },
-    orderBy: { createdAt: "desc" },
-  });
-  return NextResponse.json(rutas);
+  const rutas = getRutasConCategorias();
+  const modulos = await db.modulos.findAll();
+  const videos = await db.videos.findAll();
+  const data = rutas.map((r) => ({
+    ...r,
+    modulos: modulos.filter((m) => m.rutaId === r.id).map((m) => ({
+      ...m,
+      videos: videos.filter((v) => v.moduloId === m.id),
+    })),
+  }));
+  return NextResponse.json(data);
 }
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
-  const { titulo, slug, descripcion, icono, color, categoriaIds, activo } = body;
+  const { titulo, slug, descripcion, icono, color, categoriaIds } = body;
 
-  const ruta = await prisma.ruta.create({
-    data: {
-      titulo,
-      slug,
-      descripcion,
-      icono,
-      color,
-      activo,
-      categorias: {
-        create: (categoriaIds ?? []).map((categoriaId: number) => ({
-          categoria: { connect: { id: categoriaId } },
-        })),
-      },
-    },
-    include: {
-      categorias: { include: { categoria: true } },
-    },
-  });
+  const ruta = await db.rutas.create({
+    titulo, slug, descripcion, icono, color, categoriaIds: categoriaIds ?? [],
+  } as any);
 
   return NextResponse.json(ruta, { status: 201 });
 }
 
 export async function PUT(request: NextRequest) {
   const body = await request.json();
-  const { id, titulo, slug, descripcion, icono, color, categoriaIds, activo } = body;
+  const { id, titulo, slug, descripcion, icono, color, categoriaIds } = body;
 
-  await prisma.rutaCategoria.deleteMany({ where: { rutaId: id } });
-
-  const ruta = await prisma.ruta.update({
-    where: { id },
-    data: {
-      titulo,
-      slug,
-      descripcion,
-      icono,
-      color,
-      activo,
-      categorias: {
-        create: (categoriaIds ?? []).map((categoriaId: number) => ({
-          categoria: { connect: { id: categoriaId } },
-        })),
-      },
-    },
-    include: {
-      categorias: { include: { categoria: true } },
-    },
-  });
+  const ruta = await db.rutas.update(id, {
+    titulo, slug, descripcion, icono, color, categoriaIds: categoriaIds ?? [],
+  } as any);
 
   return NextResponse.json(ruta);
 }
@@ -75,6 +45,6 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({ error: "ID requerido" }, { status: 400 });
   }
 
-  await prisma.ruta.delete({ where: { id } });
+  await db.rutas.remove(id);
   return NextResponse.json({ success: true });
 }
