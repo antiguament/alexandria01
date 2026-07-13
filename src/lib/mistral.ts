@@ -1,5 +1,3 @@
-import { googleChatCompletion } from "./google-ai";
-
 const MISTRAL_API_KEY = process.env.MISTRAL_API_KEY;
 const BASE_URL = "https://api.mistral.ai/v1";
 
@@ -62,11 +60,7 @@ export async function chatCompletion(
     } catch {}
   }
 
-  // 2️⃣ Fallback → Google Gemini
-  const google = await googleChatCompletion(messages, temperature);
-  if (google && google.content) return google;
-
-  // 3️⃣ Fallback offline
+  // 2️⃣ Fallback offline
   return {
     id: "fallback",
     content: getFallbackResponse(messages, catalog),

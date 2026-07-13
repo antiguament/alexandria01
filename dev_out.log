@@ -855,3 +855,4 @@
  GET /api/auth/session 200 in 24ms (next.js: 4ms, application-code: 20ms)
  GET /admin/dashboard 200 in 497ms (next.js: 288ms, proxy.ts: 39ms, application-code: 170ms)
  GET /mi-progreso 200 in 491ms (next.js: 25ms, proxy.ts: 399ms, application-code: 67ms)
+[?25h
